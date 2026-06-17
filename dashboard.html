@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h1>Resume Screener Dashboard</h1>
+
+<h3>Total Candidates:
+    <span id="total"></span>
+</h3>
+
+<h3>Average Score:
+    <span id="average"></span>
+</h3>
+
+<h3>Selected Candidates:
+    <span id="selected"></span>
+</h3>
+
+<script>
+
+    fetch('http://localhost:8080/candidate/dashboard')
+        .then(res => res.json())
+        .then(data => {
+
+            document.getElementById("total")
+                .innerText = data.totalCandidates;
+
+            document.getElementById("average")
+                .innerText = data.averageScore;
+
+            document.getElementById("selected")
+                .innerText = data.selectedCandidates;
+        });
+
+</script>
+
+</body>
+</html>

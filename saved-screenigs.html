@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Saved Screenings</title>
+</head>
+<body>
+
+<table id="screeningsTable" border="1">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Job Description</th>
+        <th>Score</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+
+    <tbody></tbody>
+</table>
+<script>
+
+    fetch('http://localhost:8080/candidate/all')
+        .then(res => res.json())
+        .then(data => {
+
+            const tbody =
+                document.querySelector('#screeningsTable tbody');
+
+            data.forEach(item => {
+
+                tbody.innerHTML += `
+        <tr>
+            <td>${item.name}</td>
+            <td>${item.email}</td>
+            <td>${item.jobDescription}</td>
+            <td>${item.score}</td>
+            <td>${item.status}</td>
+        </tr>
+        `;
+            });
+
+        });
+
+</script>
+
+</body>
+</html>

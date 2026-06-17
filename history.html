@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Screening History</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f4f6f9;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #ddd;
+        }
+
+        .selected {
+            color: green;
+            font-weight: bold;
+        }
+
+        .rejected {
+            color: red;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .high-score {
+            color: green;
+            font-weight: bold;
+        }
+
+        .low-score {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Resume Screening History</h2>
+
+<table id="historyTable">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Job Description</th>
+        <th>Score</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+
+    <tbody></tbody>
+</table>
+
+<script>
+
+    fetch('http://localhost:8080/candidate/all')
+        .then(response => response.json())
+        .then(data => {
+
+            const tbody =
+                document.querySelector('#historyTable tbody');
+
+            data.forEach(candidate => {
+
+                let statusClass = "pending";
+
+                if(candidate.status === "SELECTED"){
+                    statusClass = "selected";
+                }
+                else if(candidate.status === "REJECTED"){
+                    statusClass = "rejected";
+                }
+
+                let scoreClass =
+                    candidate.score >= 70
+                        ? "high-score"
+                        : "low-score";
+
+                tbody.innerHTML += `
+            <tr>
+                <td>${candidate.id}</td>
+                <td>${candidate.name}</td>
+                <td>${candidate.email}</td>
+                <td>${candidate.jobDescription}</td>
+                <td class="${scoreClass}">
+                    ${candidate.score}
+                </td>
+                <td class="${statusClass}">
+                    ${candidate.status}
+                </td>
+            </tr>
+        `;
+            });
+
+        })
+        .catch(error => {
+            console.error("Error:", error);
+        });
+
+</script>
+
+</body>
+</html>
