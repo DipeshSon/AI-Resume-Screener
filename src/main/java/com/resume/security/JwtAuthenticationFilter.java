@@ -64,8 +64,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 }
 
             } catch (Exception e) {
-                // invalid token
-            }
+                e.printStackTrace();            }
         }
 
         filterChain.doFilter(request, response);
